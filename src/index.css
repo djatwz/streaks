@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Soft, cool-leaning paper neutrals. Habit colors are the only saturated hues. */
+    --paper: 242 241 236;
+    --card: 252 252 249;
+    --sunk: 231 230 223;
+    --ink: 28 30 33;
+    --muted: 108 111 112;
+    --line: 220 218 210;
+    --shadow: 40 38 30;
+    color-scheme: light;
+  }
+  :root.dark {
+    --paper: 21 22 24;
+    --card: 31 32 35;
+    --sunk: 40 41 45;
+    --ink: 238 237 232;
+    --muted: 150 152 152;
+    --line: 52 54 58;
+    --shadow: 0 0 0;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    min-height: 100dvh;
+    /* subtle paper grain */
+    background-image: radial-gradient(rgb(var(--ink) / 0.025) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    outline: 2.5px solid rgb(var(--ink));
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+  button {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[22px] bg-card shadow-soft ring-1 ring-line/60;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 font-display text-[15px] font-semibold transition active:scale-[0.97] disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-ink/90;
+  }
+  .btn-ghost {
+    @apply btn bg-sunk text-ink hover:bg-line;
+  }
+  .btn-danger {
+    @apply btn bg-[#E5484D] text-white hover:bg-[#d63c41];
+  }
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full text-ink/80 transition hover:bg-sunk active:scale-95 disabled:opacity-30;
+  }
+  .label {
+    @apply mb-2 block font-display text-[13px] font-semibold uppercase tracking-[0.08em] text-muted;
+  }
+  .input {
+    @apply w-full rounded-2xl border-0 bg-sunk px-4 py-3 text-[16px] text-ink ring-1 ring-transparent placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-ink;
+  }
+  .chip {
+    @apply inline-flex min-h-[40px] items-center justify-center rounded-full bg-sunk px-4 text-sm font-semibold text-ink/80 transition aria-pressed:bg-ink aria-pressed:text-paper;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
